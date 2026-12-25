@@ -45,7 +45,6 @@
     const immagine = (file, fuoco) => `<img data-file="${file}" alt="${esc("Fil e Ale, " + f.data)}" style="object-position:${fuoco || "50% 50%"};${f.taglio ? "aspect-ratio:" + f.taglio : ""}">`;
     add(k, "f giu e" + chiavi.indexOf(k) % 3 + " " + (f.file2 ? "intera doppia" : f.intera ? "intera" : f.testo === "alto" ? "alto" : ""), ...p, `
       <figure>${immagine(f.file, f.fuoco)}${f.file2 ? immagine(f.file2, f.fuoco2) : ""}</figure>
-      ${f.intera || f.file2 ? "" : `<div class="bollo" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="giro-${k}" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"/></defs><text><textPath href="#giro-${k}" textLength="228">FIL + ALE ✦ WRAPPED ✦</textPath></text></svg><b>♥</b></div>`}
       <p class="quando sale"><b class="mini" aria-hidden="true"><i></i><i></i></b><span>${esc(f.data)}</span></p>
       <h2 class="parole" aria-label="${esc(f.didascalia)}">${parole(f.didascalia)}</h2>`, { foto: f });
   };
