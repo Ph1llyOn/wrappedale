@@ -4,7 +4,7 @@ const WRAPPED = {
   // La frase finale. Scrivila tra gli apici rovesci: puoi andare a capo.
   // Fino a circa 200 caratteri sta bene su ogni telefono.
   fraseDiPhill: ``,
-  firma: "Phill",
+  firma: "Fil",
 
   // Foto riusate: slide del primo bacio e tappe della linea del tempo senza una foto propria
   fotoPrimoBacio: "05-unmese",

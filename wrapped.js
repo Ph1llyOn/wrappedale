@@ -42,19 +42,22 @@
   const foto = k => {
     const f = W.foto[k], su = ([x, y, d, c]) => [x, Math.min(y, 4 - .29 * d), d, c]; // cerchi sempre sopra il testo
     const [fondo, ink, a, b] = pose[chiavi.indexOf(k) % pose.length], p = [fondo, ink, su(a), su(b)];
-    const immagine = (file, fuoco) => `<img data-file="${file}" alt="${esc("Phill e Ale, " + f.data)}" style="object-position:${fuoco || "50% 50%"};${f.taglio ? "aspect-ratio:" + f.taglio : ""}">`;
+    const immagine = (file, fuoco) => `<img data-file="${file}" alt="${esc("Fil e Ale, " + f.data)}" style="object-position:${fuoco || "50% 50%"};${f.taglio ? "aspect-ratio:" + f.taglio : ""}">`;
     add(k, "f giu e" + chiavi.indexOf(k) % 3 + " " + (f.file2 ? "intera doppia" : f.intera ? "intera" : f.testo === "alto" ? "alto" : ""), ...p, `
       <figure>${immagine(f.file, f.fuoco)}${f.file2 ? immagine(f.file2, f.fuoco2) : ""}</figure>
+      ${f.intera || f.file2 ? "" : `<div class="bollo" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="giro-${k}" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"/></defs><text><textPath href="#giro-${k}" textLength="228">FIL + ALE ✦ WRAPPED ✦</textPath></text></svg><b>♥</b></div>`}
       <p class="quando sale"><b class="mini" aria-hidden="true"><i></i><i></i></b><span>${esc(f.data)}</span></p>
       <h2 class="parole" aria-label="${esc(f.didascalia)}">${parole(f.didascalia)}</h2>`, { foto: f });
   };
 
   add("copertina", "cop", "blu", "rosa", [-16, -23, 78, "pomodoro"], [16, 23, 78, "rosa"], `
-    <h1><span class="largo">Phill</span><b> e </b><span class="largo">Ale</span></h1>
+    <img class="faccia uno" src="foto/00-copertina-fil.jpg" alt="Fil">
+    <img class="faccia due" src="foto/00-copertina-ale.jpg" alt="Ale">
+    <h1><span class="largo">Fil</span><b> e </b><span class="largo">Ale</span></h1>
     <p class="wr"><span>Wrapped</span><span>2023–2026</span></p>
     <p class="via sale dopo">Tocca per iniziare</p>`);
   add("primobacio", "data giu", "rosa", "bosco", [-25, -18, 50, "pomodoro"], [25, -18, 50, "blu"], `
-    <img class="tondo" src="foto/${W.fotoPrimoBacio}.jpg" alt="Phill e Ale si baciano">
+    <img class="tondo" src="foto/${W.fotoPrimoBacio}.jpg" alt="Fil e Ale si baciano">
     <h2 class="largo"><span>6 luglio</span><span>2023</span></h2>
     <p class="sale">Il primo bacio.</p>`);
   add("insieme", "data giu", "pomodoro", "bosco", [-13, -16, 62, "lime"], [13, -16, 62, "rosa"], `
@@ -96,6 +99,8 @@
     <h2>Tutte le nostre fermate</h2>
     <ol>${Object.entries(anni).map(([a, t]) => `<li><span class="anno">${a}</span><ul>${t}</ul></li>`).join("")}</ol>`);
   add("somma", "somma", "pomodoro", "bosco", [46, -34, 60, "rosa"], [44, 36, 74, "lime"], `
+    <p class="testata">Il nostro Wrapped</p>
+    <img class="copertina-somma" src="foto/26-trevi.jpg" alt="Fil e Ale a Roma">
     <dl>${[[giorni, "giorni"], [weekend, "weekend"], [km, "chilometri"], [natali, "Natali"]]
       .map(([n, t], i) => `<div style="--i:${i}"><dt>${t}</dt><dd class="n" data-conta="${n}">${num(n)}</dd></div>`).join("")}</dl>`);
   const frase = W.fraseDiPhill.trim();
@@ -179,6 +184,18 @@
     palco.style.setProperty("--ink", C[s.ink]);
     palco.classList.toggle("cuore", !!s.cuore);
     suFoto(s);
+    // Grafica di sfondo a rotazione e fasce colorate tra una schermata e l'altra
+    const piena = s.el.classList.contains("f") && !s.el.classList.contains("intera");
+    const fissa = ["week", "tempo", "somma", "dist", "fine"].some(c => s.el.classList.contains(c));
+    palco.dataset.motivo = piena || fissa ? "" : ["anelli", "strisce", "raggi", "scacchi", "onde"][i % 5];
+    palco.style.setProperty("--a", C[s.uno[3]]);
+    palco.style.setProperty("--b", C[s.due[3]]);
+    if (prima && !fermo) {
+      const fasce = $("#fasce");
+      fasce.classList.remove("via");
+      void fasce.offsetWidth; // fa ripartire l'animazione
+      fasce.classList.add("via");
+    }
     cerchio($("#uno"), s.uno); cerchio($("#due"), s.due);
     [...tacche.children].forEach((t, n) => t.classList.toggle("vista", n <= i));
     $('meta[name="theme-color"]').content = C[s.fondo];
