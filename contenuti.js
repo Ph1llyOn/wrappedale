@@ -4,7 +4,7 @@ const WRAPPED = {
   // La frase finale. Scrivila tra gli apici rovesci: puoi andare a capo.
   // Fino a circa 200 caratteri sta bene su ogni telefono.
   fraseDiPhill: ``,
-  firma: "Fil",
+  firma: "Phill",
 
   // Foto riusate: slide del primo bacio e tappe della linea del tempo senza una foto propria
   fotoPrimoBacio: "05-unmese",
@@ -13,7 +13,7 @@ const WRAPPED = {
   fotoCuore: ["01-mano", "06-ascensore", "07-lungomare", "11-spiaggia", "21-tramonto", "24-palloncini", "26-trevi", "27-colosseo", "28-navona", "34-gardaland", "35-halloween", "36-maschere"],
 
   // Numero della slide in basso a destra, utile per le modifiche. false per toglierlo
-  mostraNumeri: false,
+  mostraNumeri: true,
 
   primoBacio: "2023-07-06",
   insieme: "2023-08-09",
@@ -38,8 +38,8 @@ const WRAPPED = {
     segreto: { file: "09-segreto", data: "mare d’inverno", fuoco: "14% 50%", didascalia: "Il primo bacio top secret. Non ci ha visto nessuno." },
     panino: { file: "10-panino", data: "primavera 2024", anno: "2024", tappa: "Panino", fuoco: "50% 60%", intera: true, didascalia: "Il primo panino in due. Eravamo timidini." },
     spiaggia: { file: "11-spiaggia", data: "estate 2024", anno: "2024", tappa: "Spiaggia", fuoco: "62% 50%", didascalia: "La prima estate passata così: a occhi chiusi." },
-    ombrellone: { file: "12-ombrellone", data: "estate 2024", anno: "2024", tappa: "Mare", intera: true, didascalia: "Il primo broncio sotto l’ombrellone." },
-    unanno: { file: "13-unanno", data: "estate 2024", anno: "2024", tappa: "Specchio", fuoco: "100% 50%", didascalia: "Noi due, in uno specchio storto." },
+    ombrellone: { file: "12-ombrellone", data: "estate 2024", anno: "2024", tappa: "Mare", intera: true, didascalia: "Quel giorno avevamo un po di voglie, non siamo riusciti a trattenerci..." },
+    unanno: { file: "13-unanno", data: "estate 2024", anno: "2024", tappa: "Specchio", fuoco: "100% 50%", didascalia: "Una delle prime volte che abbiamo fatto la doccia insieme." },
     notte: { file: "14-notte-1", file2: "15-notte-2", data: "di notte", fuoco: "50% 45%", fuoco2: "50% 45%", didascalia: "Le nostre uscite notturne, soli soletti." },
     linguacce: { file: "16-linguacce", data: "un giorno qualunque", intera: true, didascalia: "La prima gara di linguacce. Pareggio." },
     viola: { file: "17-viola", data: "estate 2025", anno: "2025", tappa: "Luce viola", taglio: "1/1", fuoco: "60% 50%", intera: true, didascalia: "Una foto per Potty: me l’hai chiesta tu, poi ti sei nascosta." },
